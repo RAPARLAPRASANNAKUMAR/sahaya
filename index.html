@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahaya - CSE & CST Donation Club | Sri Vasavi Engineering College</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        :root {
+            --primary-blue: #101828;
+            --accent: #f76b15;
+            --accent-600: #e05e10;
+            --accent-rgb: 247, 107, 21;
+            --muted: #475569; /* Softer grey for body text */
+            --border-color: #e5e7eb; /* Light border for cards/inputs */
+            --max-width: 1140px;
+        }
+
+        /* Global layout & typography */
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6; /* Default line height */
+            color: var(--muted); /* Use softer grey for all body text */
+            background-color: #f8f9fa; /* Light grey base */
+        }
+        
+        /* Set base paragraph styles */
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.7; /* Relaxed line height for readability */
+        }
+        
+        /* Headings use the strong primary color */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-wrap: balance; /* Prevent awkward single-word lines */
+        }
+
+        /* Container utility */
+        .container { max-width: var(--max-width); margin-left: auto; margin-right: auto; }
+
+        /* Header */
+        header { 
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all .25s ease;
+        }
+        header nav {
+            transition: padding .25s ease;
+        }
+        header nav a { 
+            color: #334155; 
+            transition: color .2s ease;
+        }
+        header nav a:hover { color: var(--accent); }
+        
+        .site-logo { 
+            height: 52px; /* Slightly smaller default size */
+            width: auto; 
+            object-fit: contain; 
+            transition: height .25s ease; 
+        }
+
+        /* Header scrolled state */
+        header.scrolled { 
+            box-shadow: 0 4px 12px rgba(15,23,42,0.05); 
+        }
+        header.scrolled nav {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        header.scrolled .site-logo {
+            height: 44px; /* Shrink logo on scroll */
+        }
+
+        /* --- Buttons --- */
+        
+        /* Primary Action Button */
+        .action-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem; /* Standardized padding */
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(var(--accent-rgb),0.15);
+            transition: all .2s ease;
+            border: 2px solid var(--accent);
+        }
+        .action-btn:hover { 
+            transform: translateY(-2px);
+            background: var(--accent-600);
+            border-color: var(--accent-600);
+            box-shadow: 0 8px 20px rgba(var(--accent-rgb),0.2);
+        }
+        
+        /* Secondary (Outline) Button */
+        .secondary-btn {
+            background: transparent;
+            color: var(--accent);
+            padding: 0.8rem 1.5rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            font-weight: 600;
+            border: 2px solid var(--accent);
+            transition: all .2s ease;
+        }
+        .secondary-btn:hover {
+            transform: translateY(-2px);
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Special case for header secondary button (against white bg) */
+        #main-header .secondary-btn {
+            color: var(--primary-blue);
+            border-color: var(--border-color);
+            padding: .5rem 1rem; /* Smaller for header */
+            font-weight: 500;
+        }
+        #main-header .secondary-btn:hover {
+            background: #f8f9fa; /* Light grey fill */
+            color: var(--primary-blue);
+            border-color: #f8f9fa;
+        }
+
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background-color: #ffffff; /* Clean white */
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            display: flex;
+            align-items: center;
+            min-height: 90vh;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-headline {
+            font-size: clamp(2.5rem, 5vw, 3.75rem); /* 40px to 60px */
+            line-height: 1.15;
+            font-weight: 800;
+            margin: 0 0 1rem;
+            color: var(--primary-blue);
+        }
+
+        .hero-sub {
+            font-size: 1.25rem; /* 20px */
+            color: var(--muted);
+            margin-bottom: 2rem;
+            max-w-xl;
+        }
+        
+        .hero-image {
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px rgba(16,24,40,0.1);
+            object-fit: cover;
+        }
+
+
+        /* --- Sections & Cards --- */
+        .fade-in-section { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+        .fade-in-section.is-visible { opacity: 1; transform: translateY(0); }
+
+        /* Standardized section padding */
+        section { 
+            padding-top: 5rem; /* 80px */
+            padding-bottom: 5rem; /* 80px */
+        }
+        
+        /* Alternating section colors */
+        .bg-white { background-color: #ffffff; }
+        .bg-gray-50 { background-color: #f8f9fa; }
+
+        /* Section Header (Centered) */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-header .kicker {
+            display: block;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem); /* 32px to 40px */
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .section-header p {
+            font-size: 1.125rem; /* 18px */
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        
+        /* Impact Cards */
+        .impact-card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            transition: all .2s ease;
+        }
+        .impact-card:hover {
+             transform: translateY(-4px);
+             box-shadow: 0 8px 24px rgba(15,23,36,0.05);
+             border-color: #d1d5db;
+        }
+        .impact-card h3 {
+            font-size: 2.5rem; /* 40px */
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .impact-card p {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin: 0;
+        }
+        
+        /* Campaign Card */
+        .campaign-card {
+            background: #ffffff;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(15,23,42,0.03);
+            overflow: hidden;
+            transition: all .25s ease;
+        }
+        .campaign-card:hover { 
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(16,24,40,0.07);
+        }
+
+        /* --- Form Inputs --- */
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--primary-blue);
+            font-size: 0.875rem; /* 14px */
+            margin-bottom: 0.5rem;
+        }
+        
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"], 
+        textarea {
+            border: 1px solid var(--border-color);
+            padding: .75rem .9rem; /* 12px 14px */
+            border-radius: .5rem; /* 8px */
+            width: 100%;
+            outline: none;
+            transition: box-shadow .15s ease, border-color .15s ease;
+            background: white;
+            font-size: 1rem;
+        }
+        /* Modern focus state */
+        input:focus, textarea:focus { 
+            box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2); 
+            border-color: var(--accent); 
+        }
+
+        /* File input - This CSS is no longer used by the form but is harmless to keep */
+        .custom-file-input { 
+            position: relative; 
+            cursor: pointer; 
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: .5rem;
+            background: #f8f9fa;
+            transition: all .15s ease;
+        }
+        .custom-file-input::-webkit-file-upload-button { visibility: hidden; }
+        .custom-file-input::before {
+            content: 'Select Proof (PDF / JPG / PNG)';
+            display: block;
+            background: transparent;
+            padding: .75rem .9rem;
+            color: var(--muted);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        .custom-file-input:hover { 
+            border-color: var(--accent);
+            background: #fff;
+        }
+        #file-name {
+            font-size: 0.875rem;
+            color: var(--muted);
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer { 
+            background: var(--primary-blue);
+            color: #d1d5db; /* Lighter grey for footer text */
+            padding-top: 4rem;
+        }
+        footer a { 
+            color: #e5e7eb; /* Brighter link color */
+            transition: color .2s ease;
+        }
+        footer a:hover {
+            color: #ffffff;
+        }
+        footer .footer-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        footer .footer-bottom {
+            border-top: 1px solid #374151; /* Darker border */
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+                text-align: center;
+            }
+            .hero-sub {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-image {
+                display: none; /* Hide image on mobile for a simpler layout */
+            }
+            .section-header {
+                margin-bottom: 2rem;
+            }
+            section {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+        }
+
+        /* utility */
+        .text-accent { color: var(--accent); }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header id="main-header" class="bg-white/80 backdrop-blur-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3">
+                <img src="logo.png" alt="Sahaya logo" class="site-logo">
+                <span class="text-2xl font-bold" style="color: var(--primary-blue);">Sahaya</span>
+            </a>
+            <div class="hidden md:flex space-x-8 items-center font-medium text-base">
+                <a href="#home">Home</a>
+                <a href="#campaigns">Campaigns</a>
+                <a href="#request-help">Request Help</a>
+                <a href="#about">About Us</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <button id="admin-nav-link" class="secondary-btn">Admin Sign In</button>
+                <a href="#campaigns" class="action-btn px-6 py-2.5">Donate Now</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden"><i data-feather="menu"></i></button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+            <a href="#home" class="block text-gray-600 hover:text-orange-500 py-2">Home</a>
+            <a href="#campaigns" class="block text-gray-600 hover:text-orange-500 py-2">Campaigns</a>
+            <a href="#request-help" class="block text-gray-600 hover:text-orange-500 py-2">Request Help</a>
+            <a href="#about" class="block text-gray-600 hover:text-orange-500 py-2">About Us</a>
+            <a href="#" id="mobile-admin-nav-link" class="block text-gray-600 hover:text-orange-500 py-2">Admin</a>
+            <a href="#campaigns" class="block action-btn text-white text-center mt-2 px-5 py-2 rounded-full">Donate Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in-section is-visible">
+                    <h1 class="hero-headline">Hope in Action, <span class="text-accent">Support in Unity.</span></h1>
+                    <p class="hero-sub">Sahaya is a student-powered initiative from SVEC's CSE & CST departments, dedicated to making a real difference through collective giving.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#request-help" class="action-btn text-lg">Request Assistance</a>
+                        <a href="#about" class="secondary-btn text-lg">Learn More</a>
+                    </div>
+                </div>
+                <div class="fade-in-section is-visible">
+                    <img src="https://placehold.co/600x500/fed7aa/d35400?text=Sahaya+Community" alt="Sahaya Community Event" class="hero-image w-full h-auto">
+                </div>
+            </div>
+        </section>
+        
+        <section id="impact" class="bg-gray-50 py-20 fade-in-section">
+             <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="impact-card">
+                        <h3>₹11,12,625</h3>
+                        <p class="mt-2">Donated to Date</p>
+                    </div>
+                    <div class="impact-card">
+                        <h3>150+</h3>
+                        <p class="mt-2">Lives Touched</p>
+                    </div>
+                    <div class="impact-card">
+                        <h3>100%</h3>
+                        <p class="mt-2">Student-Run Initiative</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="about" class="py-24 bg-white fade-in-section">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                     <img src="https://placehold.co/600x450/fed7aa/d35400?text=Our+Mission" alt="Sahaya Volunteers" class="rounded-xl shadow-xl w-full">
+                </div>
+                <div>
+                    <span class="kicker" style="color: var(--accent); font-weight: 600; font-size: 1rem;">Our Mission</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-6">Empathy in Every Action.</h2>
+                    <p class="text-lg leading-relaxed mb-4">Sahaya is a student-led movement dedicated to providing timely financial support for medical and educational needs. We believe in the power of collective action to create a tangible difference.</p>
+                    <p class="text-lg leading-relaxed">Our process is transparent, and our cause is simple: to be there for one another in times of need.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="campaigns" class="py-24 bg-gray-50 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="section-header">
+                    <h2>Active Campaigns</h2>
+                    <p>Your contribution can bring hope. Support a cause today.</p>
+                </div>
+                <div id="campaigns-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <p id="no-campaigns" class="text-center text-gray-500 col-span-full text-lg">There are currently no active campaigns. Please check back later.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="request-help" class="py-24 bg-white fade-in-section">
+             <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="kicker" style="color: var(--accent); font-weight: 600; font-size: 1rem;">Get Support</span>
+                        <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-6">Need Assistance?</h2>
+                        <p class="text-lg leading-relaxed">If you or someone you know is in need of financial assistance for medical or educational purposes, please fill out the form. All requests are reviewed with care and confidentiality by our committee.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-200">
+                        <form id="request-help-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="requester-name" class="form-label">Your Name</label>
+                                    <input type="text" id="requester-name" placeholder="John Doe" required>
+                                </div>
+                                <div>
+                                    <label for="requester-contact" class="form-label">Your Contact (Phone/Email)</label>
+                                    <input type="text" id="requester-contact" placeholder="9876543210" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="patient-name" class="form-label">Patient/Beneficiary Name</label>
+                                <input type="text" id="patient-name" placeholder="Jane Smith" required>
+                            </div>
+                            <div>
+                                <label for="reason" class="form-label">Brief Description of Need</label>
+                                <textarea id="reason" placeholder="Briefly describe the situation..." rows="4" required></textarea>
+                            </div>
+                            <div>
+                                <label for="donation-details" class="form-label">UPI ID / Bank Details for Donation</label>
+                                <input type="text" id="donation-details" placeholder="example@upi" required>
+                            </div>
+                            <div>
+                                <label for="proof-link" class="form-label">Link to Proof</label>
+                                <input type="text" id="proof-link" placeholder="e.g., Google Drive, Dropbox link" required>
+                                <span class="text-xs text-gray-500 mt-1">Upload proof to Google Drive and paste the public link here.</span>
+                            </div>
+                            
+                            <button id="submit-request-btn" type="submit" class="w-full mt-6 action-btn text-lg py-3">Submit Request</button>
+                            <p id="request-status" class="text-sm mt-4 text-center"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-24 bg-gray-50 fade-in-section">
+             <div class="container mx-auto px-6">
+                <div class="section-header">
+                    <h2>Moments of Hope</h2>
+                    <p>A glimpse into our events and the lives we've touched.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <img class="h-auto max-w-full rounded-lg shadow-md hover:shadow-xl transition-all" src="https://placehold.co/500x300/f39c12/ffffff?text=Event+1" alt="">
+                    <img class="h-auto max-w-full rounded-lg shadow-md hover:shadow-xl transition-all" src="https://placehold.co/500x500/f39c12/ffffff?text=Donation+Drive" alt="">
+                    <img class="h-auto max-w-full rounded-lg shadow-md hover:shadow-xl transition-all" src="https://placehold.co/500x500/f39c12/ffffff?text=Community+Meet" alt="">
+                    <img class="h-auto max-w-full rounded-lg shadow-md hover:shadow-xl transition-all" src="https://placehold.co/500x300/f39c12/ffffff?text=Thank+You" alt="">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="admin-modal" class="fixed inset-0 bg-black bg-opacity-60 z-50 hidden flex items-center justify-center p-4">
+         <div id="admin-modal-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-md transform transition-all duration-300 scale-95 opacity-0">
+            <div id="admin-login-form">
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold">Admin Login</h2>
+                            <p class="text-gray-500 text-sm mt-1">For authorized personnel only.</p>
+                        </div>
+                        <button id="close-modal-btn" class="text-gray-400 hover:text-gray-700 text-3xl">&times;</button>
+                    </div>
+                    <form class="space-y-4">
+                        <div>
+                            <label for="admin-email" class="form-label">Email</label>
+                            <input type="email" id="admin-email" placeholder="admin@sahaya.com">
+                        </div>
+                        <div>
+                            <label for="admin-password" class="form-label">Password</label>
+                            <input type="password" id="admin-password" placeholder="••••••••">
+                        </div>
+                        <button id="admin-login-btn" type="button" class="w-full action-btn py-3 mt-2">Login Securely</button>
+                        <p id="login-error" class="text-red-500 text-sm mt-4 text-center"></p>
+                    </form>
+                </div>
+            </div>
+            <div id="admin-dashboard" class="hidden">
+                 <div class="p-8">
+                     <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold">Pending Requests</h2>
+                        <button id="admin-logout-btn" class="bg-red-500 text-white px-4 py-2 text-sm rounded-full hover:bg-red-600 transition duration-300">Logout</button>
+                    </div>
+                    <div id="pending-requests-container" class="space-y-4 text-left max-h-[60vh] overflow-y-auto pr-2">
+                        <p id="no-pending-requests" class="text-center text-gray-500 py-8">No pending requests at the moment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="footer-title">Sahaya Club</h3>
+                    <p class="text-sm leading-relaxed">A social service unit by the students of CSE & CST, Sri Vasavi Engineering College, Tadepalligudem.</p>
+                </div>
+                <div>
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#campaigns">Campaigns</a></li>
+                        <li><a href="#request-help">Request Help</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h3 class="footer-title">Contact</h3>
+                    <p class="text-sm">CSE Department, SVEC</p>
+                    <p class="text-sm">Tadepalligudem, 534101</p>
+                    <p class="text-sm mt-2"><a href="mailto:hod_cse@srivasaviengg.ac.in">hod_cse@srivasaviengg.ac.in</a></p>
+                </div>
+                <div>
+                    <h3 class="footer-title">Follow Us</h3>
+                    <p class="text-sm">Stay updated with our activities.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sahaya Club. All Rights Reserved. Designed with ❤️ by the students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        // --- Firebase Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        // REMOVED: Storage imports are no longer needed
+        
+        // --- Firebase Config (REPLACE WITH YOURS) ---
+        // ⚠️ I have removed your exposed API key.
+        // ⚠️ Paste your NEW, COMPLETE config object here.
+        const firebaseConfig = {
+  apiKey: "AIzaSyBX0Pvif-D-k1L_OugbVhsvqPkxaluz9qI",
+  authDomain: "sahaya-21bf7.firebaseapp.com",
+  projectId: "sahaya-21bf7",
+  storageBucket: "sahaya-21bf7.firebasestorage.app",
+  messagingSenderId: "552709205639",
+  appId: "1:552709205639:web:0243a41bf2ea57d2795222",
+  measurementId: "G-5H6JF61Q2K"
+};
+        
+        const appId = 'sahaya-donation-club';
+
+        // --- Firebase Init ---
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        // REMOVED: const storage = getStorage(app);
+
+        // --- DOM Element Selection ---
+        const adminModal = document.getElementById('admin-modal');
+        const adminModalContent = document.getElementById('admin-modal-content');
+        const adminNavLink = document.getElementById('admin-nav-link');
+        const mobileAdminNavLink = document.getElementById('mobile-admin-nav-link');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const adminLoginForm = document.getElementById('admin-login-form');
+        const campaignsContainer = document.getElementById('campaigns-container');
+        const pendingRequestsContainer = document.getElementById('pending-requests-container');
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+        const loginError = document.getElementById('login-error');
+        const adminLogoutBtn = document.getElementById('admin-logout-btn');
+        const requestForm = document.getElementById('request-help-form');
+        const requestStatus = document.getElementById('request-status');
+        const submitRequestBtn = document.getElementById('submit-request-btn');
+        // REMOVED: proofFileInput and fileNameSpan are no longer needed
+        const header = document.getElementById('main-header');
+
+        // --- Modal Logic ---
+        const openModal = () => {
+            adminModal.classList.remove('hidden');
+            setTimeout(() => {
+                adminModalContent.classList.remove('scale-95', 'opacity-0');
+                adminModalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+
+        const closeModal = () => {
+            adminModalContent.classList.add('scale-95', 'opacity-0');
+            adminModalContent.classList.remove('scale-100', 'opacity-100');
+            setTimeout(() => adminModal.classList.add('hidden'), 300);
+        };
+
+        [adminNavLink, mobileAdminNavLink].forEach(btn => btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal();
+        }));
+        closeModalBtn.addEventListener('click', closeModal);
+        adminModal.addEventListener('click', (e) => { if (e.target === adminModal) closeModal(); });
+
+        // --- Page Scroll & Animation Logic ---
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(section => observer.observe(section));
+        
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                 document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+        
+        // REMOVED: The file input listener is gone.
+
+        // --- Firebase Auth Logic ---
+        onAuthStateChanged(auth, user => {
+            adminLoginForm.style.display = user ? 'none' : 'block';
+            adminDashboard.style.display = user ? 'block' : 'none';
+            if (user) {
+                fetchPendingRequests();
+            }
+        });
+
+        adminLoginBtn.addEventListener('click', async () => {
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+            loginError.textContent = '';
+            adminLoginBtn.disabled = true;
+            adminLoginBtn.textContent = 'Logging in...';
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                // Auth state change will handle UI swap
+            } catch (error) {
+                loginError.textContent = 'Invalid email or password.';
+            } finally {
+                adminLoginBtn.disabled = false;
+                adminLoginBtn.textContent = 'Login Securely';
+            }
+        });
+        
+        adminLogoutBtn.addEventListener('click', () => signOut(auth).then(closeModal));
+        
+        // --- Firestore: Fetch Pending Requests (Admin) ---
+        function fetchPendingRequests() {
+            const requestsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'requests');
+            const q = query(requestsCollection, where("status", "==", "pending"));
+            onSnapshot(q, snapshot => {
+                if (snapshot.empty) {
+                    pendingRequestsContainer.innerHTML = `<p class="text-center text-gray-500 py-8">No pending requests.</p>`;
+                    return;
+                }
+                
+                pendingRequestsContainer.innerHTML = ''; // Clear old requests
+                snapshot.forEach(docSnap => {
+                    const request = docSnap.data();
+                    const requestEl = document.createElement('div');
+                    requestEl.className = 'bg-gray-100 p-4 rounded-lg shadow-sm border border-gray-200';
+                    requestEl.innerHTML = `
+                        <p class="font-semibold text-gray-800">${request.patient}</p>
+                        <p class="text-sm text-gray-500 mb-2">By: ${request.name} (${request.contact})</p>
+                        <p class="text-sm text-gray-600 mb-3">${request.reason}</p>
+                        <p class="text-xs text-gray-500">Donate to: <span class="font-mono bg-gray-200 p-1 rounded">${request.donationDetails}</span></p>
+                        <a href="${request.proofURL}" target="_blank" class="text-orange-600 hover:underline text-sm my-2 inline-block">View Proof</a>
+                        <div class="mt-3 flex space-x-2">
+                            <button data-id="${docSnap.id}" class="approve-btn flex-1 bg-green-500 text-white px-3 py-1.5 rounded-md hover:bg-green-600 text-sm font-semibold transition">Approve</button>
+                            <button data-id="${docSnap.id}" class="reject-btn flex-1 bg-red-500 text-white px-3 py-1.5 rounded-md hover:bg-red-600 text-sm font-semibold transition">Reject</button>
+                        </div>`;
+                    pendingRequestsContainer.appendChild(requestEl);
+                });
+            });
+        }
+        
+        // --- Firestore: Handle Approve/Reject ---
+        pendingRequestsContainer.addEventListener('click', async e => {
+            const docId = e.target.dataset.id;
+            if (!docId) return;
+
+            e.target.disabled = true; // Prevent double clicks
+            const requestDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'requests', docId);
+            
+            try {
+                if (e.target.classList.contains('approve-btn')) {
+                    await updateDoc(requestDocRef, { status: 'approved' });
+                } else if (e.target.classList.contains('reject-btn')) {
+                    await deleteDoc(requestDocRef); // Or set status: 'rejected'
+                }
+            } catch (error) {
+                console.error("Error updating document: ", error);
+                e.target.disabled = false; // Re-enable button on error
+            }
+        });
+        
+        // --- Firestore: Fetch Approved Campaigns (Public) ---
+        function fetchApprovedCampaigns() {
+            const requestsCollection = collection(db, 'artifacts', appId, 'public', 'data',. 'requests');
+            const q = query(requestsCollection, where("status", "==", "approved"));
+            
+            onSnapshot(q, snapshot => {
+                const noCampaignsEl = document.getElementById('no-campaigns');
+                if (snapshot.empty) {
+                    campaignsContainer.innerHTML = '<p id="no-campaigns" class="text-center text-gray-500 col-span-full text-lg">There are currently no active campaigns. Please check back later.</p>';
+                } else {
+                     campaignsContainer.innerHTML = ''; // Clear placeholder
+                     snapshot.forEach(docSnap => {
+                        const campaign = docSnap.data();
+                        const card = document.createElement('div');
+                        card.className = "campaign-card";
+                        card.innerHTML = `
+                             <div class="p-6">
+                                 <h3 class="text-xl font-bold text-gray-800 mb-2">${campaign.patient}</h3>
+                                 <p class="text-gray-600 text-sm mb-4 h-20 overflow-hidden text-ellipsis">${campaign.reason}</p>
+                                 <div class="bg-gray-100 p-3 rounded-lg border border-gray-200">
+                                     <p class="text-xs text-gray-500 font-medium">Donate to:</p>
+                                     <p class="text-sm font-semibold text-gray-800 break-words">${campaign.donationDetails}</p>
+                                 </div>
+                                 <a href="${campaign.proofURL}" target="_blank" class="inline-block mt-4 text-orange-600 font-semibold hover:underline">View Medical Proof</a>
+                            </div>`;
+                        campaignsContainer.appendChild(card);
+                    });
+                }
+            });
+        }
+
+        // --- Firestore: Submit Help Request Form ---
+        // ⚠️ THIS IS THE FULLY CORRECTED FUNCTION ⚠️
+        requestForm.addEventListener('submit', async e => {
+            e.preventDefault();
+            submitRequestBtn.disabled = true;
+            submitRequestBtn.textContent = 'Submitting...';
+            requestStatus.textContent = '';
+            
+            // 1. Get the link from the new text input
+            const proofURL = document.getElementById('proof-link').value;
+
+            // Simple validation for a link
+            if (!proofURL || !proofURL.startsWith('http')) {
+                 requestStatus.textContent = 'Please provide a valid proof link (e.g., https://...).';
+                 requestStatus.style.color = 'red';
+                 submitRequestBtn.disabled = false;
+                 submitRequestBtn.textContent = 'Submit Request';
+                 return;
+            }
+
+            try {
+                // 2. Add Doc to Firestore (No file upload needed!)
+                const requestsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'requests');
+                await addDoc(requestsCollection, {
+                    name: document.getElementById('requester-name').value,
+                    contact: document.getElementById('requester-contact').value,
+                    patient: document.getElementById('patient-name').value,
+                    reason: document.getElementById('reason').value,
+                    donationDetails: document.getElementById('donation-details').value,
+                    proofURL: proofURL, // This is now the link from the form
+                    status: 'pending',
+                    submittedAt: new Date(),
+                });
+                
+                // 3. Show Success
+                requestStatus.textContent = 'Success! Your request has been submitted for review.';
+                requestStatus.style.color = 'green';
+                requestForm.reset();
+            } catch (error) {
+                console.error("Error submitting request:", error);
+                requestStatus.textContent = 'An error occurred. Please try again.';
+                requestStatus.style.color = 'red';
+            } finally {
+                submitRequestBtn.disabled = false;
+                submitRequestBtn.textContent = 'Submit Request';
+            }
+        });
+        
+        // --- Initial Load ---
+        fetchApprovedCampaigns();
+        feather.replace();
+    </script>
+</body>
+</html>
